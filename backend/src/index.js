@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors'; 
 import { Mongo } from './database/mongo.js'; 
 import { config} from 'dotenv'
+import authRouter from './auth/auth.js';
 
 config( )
 
@@ -26,6 +27,8 @@ app.get ( '/', (req,res) => {
     })
   }) 
 
+  app.use ( '/auth', authRouter)
+
   app.listen ( port, () => {
     console.log ( `server running on http://${hostname}:${port}`)
   })
@@ -35,4 +38,4 @@ app.get ( '/', (req,res) => {
 
     main()
 
-    AudioData
+    
